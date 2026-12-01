@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="palaceGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4d898"/>
+      <stop offset="50%" stop-color="#cfa056"/>
+      <stop offset="100%" stop-color="#a57331"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#fff5d4" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#f9d29d" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fdf4f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="archPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7cfd9"/>
+      <stop offset="100%" stop-color="#eab1c0"/>
+    </linearGradient>
+    <radialGradient id="flameGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fffbe0"/>
+      <stop offset="55%" stop-color="#ffbe3b"/>
+      <stop offset="100%" stop-color="#e87a1c"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="240" height="240" fill="#fdf4f6"/>
+
+  <!-- Warm ambient celebration glow -->
+  <circle cx="120" cy="118" r="78" fill="url(#warmGlow)"/>
+
+  <!-- Royal Palace Arch Frame -->
+  <path d="M52,182 L52,102 C52,78 72,66 90,56 C104,48 114,38 120,32 C126,38 136,48 150,56 C168,66 188,78 188,102 L188,182 Z"
+        fill="none" stroke="url(#palaceGold)" stroke-width="3.2"/>
+  <path d="M60,182 L60,104 C60,84 78,73 94,63 C106,56 115,47 120,42 C125,47 134,56 146,63 C162,73 180,84 180,104 L180,182"
+        fill="none" stroke="url(#archPink)" stroke-width="2"/>
+
+  <!-- Central Finial / Kalash Peak -->
+  <circle cx="120" cy="27" r="3.5" fill="url(#palaceGold)"/>
+  <line x1="120" y1="20" x2="120" y2="32" stroke="url(#palaceGold)" stroke-width="1.8"/>
+
+  <!-- Festive Floral Toran Garland & Fairy Lights -->
+  <path d="M60,96 Q90,118 120,96 Q150,118 180,96" fill="none" stroke="#6c8b47" stroke-width="2.2"/>
+  <!-- Marigold & Pink Rose Garland Drops -->
+  <g>
+    <circle cx="74" cy="103" r="6" fill="#f3a6b8" stroke="#c86b82" stroke-width="0.9"/>
+    <circle cx="90" cy="107" r="6.5" fill="#f7b731" stroke="#c67610" stroke-width="0.9"/>
+    <circle cx="106" cy="103" r="6" fill="#f3a6b8" stroke="#c86b82" stroke-width="0.9"/>
+    <circle cx="120" cy="96" r="7" fill="#f7b731" stroke="#c67610" stroke-width="0.9"/>
+    <circle cx="134" cy="103" r="6" fill="#f3a6b8" stroke="#c86b82" stroke-width="0.9"/>
+    <circle cx="150" cy="107" r="6.5" fill="#f7b731" stroke="#c67610" stroke-width="0.9"/>
+    <circle cx="166" cy="103" r="6" fill="#f3a6b8" stroke="#c86b82" stroke-width="0.9"/>
+  </g>
+
+  <!-- Hanging Center Golden Chandelier / Jhoomar -->
+  <line x1="120" y1="44" x2="120" y2="68" stroke="url(#palaceGold)" stroke-width="1.6"/>
+  <path d="M104,76 Q120,62 136,76 L132,88 Q120,94 108,88 Z" fill="url(#palaceGold)" stroke="#9a6b29" stroke-width="1"/>
+  <circle cx="112" cy="92" r="2.2" fill="#fff3c4"/>
+  <circle cx="120" cy="95" r="2.5" fill="#fff3c4"/>
+  <circle cx="128" cy="92" r="2.2" fill="#fff3c4"/>
+
+  <!-- Twin Hanging Fairy Light Strings -->
+  <g fill="#ffe89c">
+    <circle cx="76" cy="126" r="2.5"/>
+    <circle cx="88" cy="138" r="2.2"/>
+    <circle cx="152" cy="138" r="2.2"/>
+    <circle cx="164" cy="126" r="2.5"/>
+    <circle cx="120" cy="134" r="2.8"/>
+  </g>
+
+  <!-- Royal Celebratory Diyas at Base -->
+  <line x1="44" y1="182" x2="196" y2="182" stroke="url(#palaceGold)" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Center Grand Diya -->
+  <g transform="translate(120,174)">
+    <path d="M-18,0 Q0,14 18,0 Q10,-4 -10,-4 Z" fill="url(#palaceGold)" stroke="#8c5d20" stroke-width="1"/>
+    <path d="M0,-4 C-5,-11 -3,-19 0,-23 C3,-19 5,-11 0,-4 Z" fill="url(#flameGlow)"/>
+  </g>
+  <!-- Left Diya -->
+  <g transform="translate(82,175)">
+    <path d="M-12,0 Q0,10 12,0 Q7,-3 -7,-3 Z" fill="url(#palaceGold)" stroke="#8c5d20" stroke-width="0.9"/>
+    <path d="M0,-3 C-3.5,-8 -2,-14 0,-17 C2,-14 3.5,-8 0,-3 Z" fill="url(#flameGlow)"/>
+  </g>
+  <!-- Right Diya -->
+  <g transform="translate(158,175)">
+    <path d="M-12,0 Q0,10 12,0 Q7,-3 -7,-3 Z" fill="url(#palaceGold)" stroke="#8c5d20" stroke-width="0.9"/>
+    <path d="M0,-3 C-3.5,-8 -2,-14 0,-17 C2,-14 3.5,-8 0,-3 Z" fill="url(#flameGlow)"/>
+  </g>
+
+  <!-- Subtle Celebration Sparkles -->
+  <g fill="#dfb256" opacity="0.88">
+    <circle cx="48" cy="72" r="2"/>
+    <circle cx="192" cy="72" r="2"/>
+    <circle cx="98" cy="148" r="1.8"/>
+    <circle cx="142" cy="148" r="1.8"/>
+  </g>
+</svg>

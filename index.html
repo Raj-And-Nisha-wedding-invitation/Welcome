@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Raj &amp; Nisha — Wedding Invitation</title>
+    <meta
+      name="description"
+      content="You are warmly invited to celebrate the wedding of Raj & Nisha."
+    />
+    <meta name="theme-color" content="#f7e2e6" />
+
+    <!-- Google Fonts: Exact luxury script, serif, small-caps, and Devanagari pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="intro-locked">
+    <!-- =================================================================== -->
+    <!-- INTRO OVERLAY: 3D EMBOSSED DOORS + VELVET CURTAINS                  -->
+    <!-- =================================================================== -->
+    <div
+      id="intro-overlay"
+      class="intro-overlay"
+      role="dialog"
+      aria-label="Wedding invitation entrance"
+    >
+      <!-- Behind Doors: Blush Pleated Velvet Curtains -->
+      <div class="curtain-stage" aria-hidden="true">
+        <div class="curtain-valance">
+          <div class="valance-scallops"></div>
+        </div>
+        <div class="curtain-panel curtain-left">
+          <div class="curtain-folds"></div>
+          <div class="curtain-tieback curtain-tieback-left"></div>
+        </div>
+        <div class="curtain-panel curtain-right">
+          <div class="curtain-folds"></div>
+          <div class="curtain-tieback curtain-tieback-right"></div>
+        </div>
+        <!-- Central Golden Finial / Tassel Divider -->
+        <div class="curtain-center-finial" id="curtain-finial">
+          <svg viewBox="0 0 60 220" width="44" height="170" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldFinial" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b88948" />
+                <stop offset="45%" stop-color="#f3d89f" />
+                <stop offset="100%" stop-color="#a87939" />
+              </linearGradient>
+            </defs>
+            <line
+              x1="30"
+              y1="0"
+              x2="30"
+              y2="90"
+              stroke="url(#goldFinial)"
+              stroke-width="2"
+            />
+            <circle cx="30" cy="96" r="6" fill="url(#goldFinial)" />
+            <path
+              d="M30 102 C36 112 37 122 30 132 C23 122 24 112 30 102 Z"
+              fill="url(#goldFinial)"
+            />
+            <circle cx="30" cy="138" r="5" fill="url(#goldFinial)" />
+            <path
+              d="M23 144 L37 144 L41 196 L30 212 L19 196 Z"
+              fill="url(#goldFinial)"
+              opacity="0.92"
+            />
+            <line
+              x1="25"
+              y1="150"
+              x2="23"
+              y2="196"
+              stroke="#8c5f28"
+              stroke-width="1"
+              opacity="0.45"
+            />
+            <line
+              x1="30"
+              y1="150"
+              x2="30"
+              y2="205"
+              stroke="#8c5f28"
+              stroke-width="1"
+              opacity="0.45"
+            />
+            <line
+              x1="35"
+              y1="150"
+              x2="37"
+              y2="196"
+              stroke="#8c5f28"
+              stroke-width="1"
+              opacity="0.45"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Foreground: Symmetrical Embossed Sage Doors + Pink Mughal Medallion -->
+      <div class="doors-container" id="doors-container" tabindex="0" role="button" aria-label="Tap to open wedding invitation">
+        <div class="door-half door-left">
+          <div class="door-texture door-texture-left"></div>
+          <div class="door-seam-highlight-left"></div>
+          <!-- Left Half of Scalloped Pink Mughal Medallion -->
+          <div class="medallion-half medallion-left">
+            <svg viewBox="0 0 150 280" class="medallion-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="medallionPinkL" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f9e2e7" />
+                  <stop offset="55%" stop-color="#f2cfd7" />
+                  <stop offset="100%" stop-color="#e5b8c2" />
+                </linearGradient>
+                <filter id="medallionShadowL" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="-2" dy="6" stdDeviation="5" flood-color="#5d6352" flood-opacity="0.24" />
+                </filter>
+              </defs>
+              <!-- Outer scalloped Mughal half-cartouche -->
+              <path
+                d="M150,12 C136,12 126,24 114,34 C102,44 82,42 74,56 C66,70 52,72 44,86 C36,100 18,118 18,140 C18,162 36,180 44,194 C52,208 66,210 74,224 C82,238 102,236 114,246 C126,256 136,268 150,268 Z"
+                fill="url(#medallionPinkL)"
+                stroke="#d6a0aa"
+                stroke-width="2"
+                filter="url(#medallionShadowL)"
+              />
+              <!-- Inner delicate embossed ring -->
+              <path
+                d="M150,24 C139,24 130,34 119,43 C108,52 90,50 83,63 C76,76 63,78 56,91 C49,104 31,120 31,140 C31,160 49,176 56,189 C63,202 76,204 83,217 C90,230 108,228 119,237 C130,246 139,256 150,256"
+                fill="none"
+                stroke="#e8bec6"
+                stroke-width="1.5"
+              />
+              <path
+                d="M150,31 C141,31 133,40 123,48 C113,56 96,55 90,67 C84,79 71,82 65,94 C59,106 42,121 42,140 C42,159 59,174 65,186 C71,198 84,201 90,213 C96,225 113,224 123,232 C133,240 141,249 150,249"
+                fill="none"
+                stroke="#cfa0aa"
+                stroke-width="0.9"
+                opacity="0.7"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="door-half door-right">
+          <div class="door-texture door-texture-right"></div>
+          <div class="door-seam-highlight-right"></div>
+          <!-- Right Half of Scalloped Pink Mughal Medallion (mirrored) -->
+          <div class="medallion-half medallion-right">
+            <svg viewBox="0 0 150 280" class="medallion-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="medallionPinkR" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f9e2e7" />
+                  <stop offset="55%" stop-color="#f2cfd7" />
+                  <stop offset="100%" stop-color="#e5b8c2" />
+                </linearGradient>
+                <filter id="medallionShadowR" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#5d6352" flood-opacity="0.24" />
+                </filter>
+              </defs>
+              <path
+                d="M0,12 C14,12 24,24 36,34 C48,44 68,42 76,56 C84,70 98,72 106,86 C114,100 132,118 132,140 C132,162 114,180 106,194 C98,208 84,210 76,224 C68,238 48,236 36,246 C24,256 14,268 0,268 Z"
+                fill="url(#medallionPinkR)"
+                stroke="#d6a0aa"
+                stroke-width="2"
+                filter="url(#medallionShadowR)"
+              />
+              <path
+                d="M0,24 C11,24 20,34 31,43 C42,52 60,50 67,63 C74,76 87,78 94,91 C101,104 119,120 119,140 C119,160 101,176 94,189 C87,202 74,204 67,217 C60,230 42,228 31,237 C20,246 11,256 0,256"
+                fill="none"
+                stroke="#e8bec6"
+                stroke-width="1.5"
+              />
+              <path
+                d="M0,31 C9,31 17,40 27,48 C37,56 54,55 60,67 C66,79 79,82 85,94 C91,106 108,121 108,140 C108,159 91,174 85,186 C79,198 66,201 60,213 C54,225 37,224 27,232 C17,240 9,249 0,249"
+                fill="none"
+                stroke="#cfa0aa"
+                stroke-width="0.9"
+                opacity="0.7"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Centered Tap To Open Label -->
+        <div class="tap-to-open-label" id="tap-to-open-label">
+          <span>TAP TO OPEN</span>
+        </div>
+      </div>
+
+      <!-- Skip Intro Pill -->
+      <button
+        type="button"
+        id="skip-intro-btn"
+        class="pill-glass-btn skip-intro-btn"
+      >
+        SKIP INTRO
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FLOATING AMBIENT AUDIO TOGGLE & BUTTERFLY FX LAYER                  -->
+    <!-- =================================================================== -->
+    <button
+      type="button"
+      id="music-toggle-btn"
+      class="music-toggle-btn"
+      aria-label="Toggle wedding music"
+      title="Play / Pause Music"
+    >
+      <span class="music-ring"></span>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <span class="music-slash" aria-hidden="true"></span>
+    </button>
+
+    <div id="butterfly-fx-layer" class="butterfly-fx-layer" aria-hidden="true"></div>
+
+    <!-- =================================================================== -->
+    <!-- MAIN INVITATION SHELL (CENTERED LUXURY VERTICAL FRAME)              -->
+    <!-- =================================================================== -->
+    <main class="invitation-shell" id="invitation-shell">
+      <!-- ----------------------------------------------------------------- -->
+      <!-- SECTION 1: HERO PALACE FOUNTAIN BACKDROP                          -->
+      <!-- ----------------------------------------------------------------- -->
+      <section class="hero-section" id="hero-section">
+        <div class="hero-backdrop">
+          <img
+            src="assets/images/hero-fountain.jpg"
+            alt="Palace courtyard garden with marble fountain"
+            class="hero-bg-img"
+          />
+          <div class="hero-sky-wash"></div>
+        </div>
+
+        <!-- Framed Parted Velvet Curtain Swags (persistent upper corner drape) -->
+        <div class="hero-curtain-frame" aria-hidden="true">
+          <div class="hero-valance"></div>
+          <div class="hero-swag hero-swag-left"></div>
+          <div class="hero-swag hero-swag-right"></div>
+        </div>
+
+        <!-- Animated Ambient Sparkles -->
+        <div class="hero-sparkles" id="hero-sparkles" aria-hidden="true"></div>
+
+        <!-- Couple Hero Typography -->
+        <div class="hero-content" id="hero-content">
+          <p class="hero-families" data-bind="couple.heroSubtitle">
+            together with their families
+          </p>
+          <h1 class="hero-couple-names">
+            <span class="hero-name" data-bind="couple.groomFirst">Raj</span>
+            <span class="hero-amp">&amp;</span>
+            <span class="hero-name" data-bind="couple.brideFirst">Nisha</span>
+          </h1>
+          <p class="hero-announcement" data-bind="couple.heroAnnouncement">
+            ARE GETTING MARRIED
+          </p>
+        </div>
+
+        <!-- Scroll CTA Pill -->
+        <button
+          type="button"
+          id="hero-scroll-btn"
+          class="pill-glass-btn hero-scroll-btn"
+        >
+          SCROLL
+        </button>
+      </section>
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- CONTINUOUS EMBOSSED BLUSH-PINK BODY WRAPPER                       -->
+      <!-- ----------------------------------------------------------------- -->
+      <div class="embossed-body">
+        <!-- --------------------------------------------------------------- -->
+        <!-- SECTION 2: HANGING JHOOMAR LANTERNS + SHRI GANESH INVITE CARD   -->
+        <!-- --------------------------------------------------------------- -->
+        <section class="section-blessing" id="section-blessing">
+          <!-- Hanging Golden Chandeliers / Toran Lanterns -->
+          <div class="hanging-lanterns" aria-hidden="true">
+            <svg class="lantern lantern-1" viewBox="0 0 60 150" width="44" height="112">
+              <line x1="30" y1="0" x2="30" y2="54" stroke="#d49e58" stroke-width="1.3" />
+              <circle cx="30" cy="56" r="3" fill="#e5b978" />
+              <path d="M16 74 Q30 58 44 74 L48 96 Q30 108 12 96 Z" fill="url(#lanternGlow1)" stroke="#d49e58" stroke-width="1.3" />
+              <path d="M22 76 L22 96 M30 72 L30 100 M38 76 L38 96" stroke="#c88d44" stroke-width="0.9" opacity="0.6" />
+              <path d="M20 101 L30 116 L40 101" fill="none" stroke="#d49e58" stroke-width="1.2" />
+              <circle cx="30" cy="119" r="3" fill="#e9a0b0" />
+              <defs>
+                <radialGradient id="lanternGlow1" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#fff4d2" />
+                  <stop offset="65%" stop-color="#f6c78c" />
+                  <stop offset="100%" stop-color="#df9a64" />
+                </radialGradient>
+              </defs>
+            </svg>
+            <svg class="lantern lantern-2" viewBox="0 0 60 190" width="54" height="164">
+              <line x1="30" y1="0" x2="30" y2="78" stroke="#d49e58" stroke-width="1.4" />
+              <circle cx="30" cy="80" r="3.5" fill="#e5b978" />
+              <path d="M13 102 Q30 82 47 102 L51 128 Q30 144 9 128 Z" fill="url(#lanternGlow1)" stroke="#d49e58" stroke-width="1.4" />
+              <path d="M21 104 L21 130 M30 98 L30 135 M39 104 L39 130" stroke="#c88d44" stroke-width="1" opacity="0.6" />
+              <circle cx="24" cy="144" r="2.3" fill="#e894a8" />
+              <circle cx="30" cy="150" r="3.2" fill="#e5b978" />
+              <circle cx="36" cy="144" r="2.3" fill="#e894a8" />
+            </svg>
+            <svg class="lantern lantern-3" viewBox="0 0 50 115" width="38" height="88">
+              <line x1="25" y1="0" x2="25" y2="42" stroke="#d49e58" stroke-width="1.2" />
+              <path d="M14 58 Q25 44 36 58 L39 76 Q25 86 11 76 Z" fill="url(#lanternGlow1)" stroke="#d49e58" stroke-width="1.2" />
+              <circle cx="25" cy="88" r="2.6" fill="#e894a8" />
+            </svg>
+            <svg class="lantern lantern-4" viewBox="0 0 60 190" width="54" height="164">
+              <line x1="30" y1="0" x2="30" y2="78" stroke="#d49e58" stroke-width="1.4" />
+              <circle cx="30" cy="80" r="3.5" fill="#e5b978" />
+              <path d="M13 102 Q30 82 47 102 L51 128 Q30 144 9 128 Z" fill="url(#lanternGlow1)" stroke="#d49e58" stroke-width="1.4" />
+              <path d="M21 104 L21 130 M30 98 L30 135 M39 104 L39 130" stroke="#c88d44" stroke-width="1" opacity="0.6" />
+              <circle cx="24" cy="144" r="2.3" fill="#e894a8" />
+              <circle cx="30" cy="150" r="3.2" fill="#e5b978" />
+              <circle cx="36" cy="144" r="2.3" fill="#e894a8" />
+            </svg>
+            <svg class="lantern lantern-5" viewBox="0 0 60 150" width="44" height="112">
+              <line x1="30" y1="0" x2="30" y2="54" stroke="#d49e58" stroke-width="1.3" />
+              <circle cx="30" cy="56" r="3" fill="#e5b978" />
+              <path d="M16 74 Q30 58 44 74 L48 96 Q30 108 12 96 Z" fill="url(#lanternGlow1)" stroke="#d49e58" stroke-width="1.3" />
+              <path d="M20 101 L30 116 L40 101" fill="none" stroke="#d49e58" stroke-width="1.2" />
+              <circle cx="30" cy="119" r="3" fill="#e9a0b0" />
+            </svg>
+          </div>
+
+          <!-- Ornate Scalloped Mughal Arch Card -->
+          <div class="mughal-card blessing-card reveal-on-scroll">
+            <div class="mughal-arch-border" aria-hidden="true">
+              <svg viewBox="0 0 120 28" width="96" height="22" style="margin: -11px auto 0; display: block;">
+                <path d="M12 20 Q42 18 60 4 Q78 18 108 20" fill="#fdf4f6" stroke="#d79ca7" stroke-width="1.5" />
+                <circle cx="60" cy="4" r="2.6" fill="#cfa163" />
+              </svg>
+            </div>
+            <div class="mughal-card-inner">
+              <!-- Delicate Lord Ganesha Motif -->
+              <div class="ganesha-crest" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#b96d7a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 14 C27 8 37 8 40 14" />
+                  <path d="M27 10 L32 4 L37 10" />
+                  <circle cx="32" cy="24" r="8" />
+                  <path d="M24 22 C17 20 14 27 18 33 C20 35 23 34 25 31" />
+                  <path d="M40 22 C47 20 50 27 46 33 C44 35 41 34 39 31" />
+                  <path d="M32 27 C32 34 33 41 39 42 C42 42 43 39 41 37" />
+                  <path d="M22 44 C26 40 38 40 42 44 C45 48 42 54 32 54 C22 54 19 48 22 44 Z" />
+                  <path d="M28 57 Q32 60 36 57" />
+                </svg>
+              </div>
+
+              <p class="devanagari-title" data-bind="blessing.mantraTitle">
+                ॥ श्री गणेशाय नमः ॥
+              </p>
+              <p class="devanagari-shloka">
+                <span data-bind="blessing.shlokaLine1">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।</span><br />
+                <span data-bind="blessing.shlokaLine2">निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</span>
+              </p>
+
+              <div class="rose-divider" aria-hidden="true">
+                <span></span><i class="diamond"></i><span></span>
+              </div>
+
+              <p class="invite-intro-copy" data-bind="blessing.inviteIntro">
+                With the blessings of Lord Ganesha<br />we request the honour of your presence<br />at the wedding celebration of
+              </p>
+
+              <h2 class="script-name-lg" data-bind="couple.groomFirst">Raj</h2>
+              <p class="parent-lines">
+                <span data-bind="couple.groomParentLine1">S/O Shri Mukesh Kumar</span><br />
+                <span data-bind="couple.groomParentLine2">&amp; Smt. Manju Devi</span>
+              </p>
+
+              <p class="script-amp">&amp;</p>
+
+              <h2 class="script-name-lg" data-bind="couple.brideFirst">Nisha</h2>
+              <p class="parent-lines" data-bind="couple.brideParentLine">
+                D/O Shri Kelash Ji &amp; Smt. Santosh Ji
+              </p>
+
+              <div class="rose-divider rose-divider-wide" aria-hidden="true">
+                <span></span><i class="diamond"></i><span></span>
+              </div>
+
+              <p class="blessing-date" data-bind="blessing.mainDateDisplay">
+                Monday, 14th December 2026
+              </p>
+              <p class="blessing-ceremony" data-bind="blessing.mainCeremonyLabel">
+                SHUBH VIVAH
+              </p>
+              <p class="blessing-venue" data-bind="blessing.mainVenueDisplay">
+                Radha Kunj, Khoraniyon Ki Dhani, Begas Road
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- --------------------------------------------------------------- -->
+        <!-- SECTION 3: SAVE THE DATE — INTERACTIVE SCRATCH TO REVEAL HEART  -->
+        <!-- --------------------------------------------------------------- -->
+        <section class="section-scratch reveal-on-scroll" id="section-scratch">
+          <div class="arch-divider-top" aria-hidden="true"></div>
+
+          <p class="eyebrow-caps" data-bind="saveTheDate.eyebrow">SAVE THE DATE</p>
+          <h2 class="section-script-heading" data-bind="saveTheDate.heading">
+            Scratch to Reveal
+          </h2>
+
+          <div class="scratch-heart-wrapper" id="scratch-heart-wrapper">
+            <!-- Outer Glowing Rose-Gold Heart Rim -->
+            <svg
+              class="heart-outer-frame"
+              viewBox="0 0 280 256"
+              aria-hidden="true"
+            >
+              <path
+                d="M140 242 C140 242 20 166 20 84 C20 42 54 14 92 14 C116 14 133 27 140 42 C147 27 164 14 188 14 C226 14 260 42 260 84 C260 166 140 242 140 242 Z"
+                fill="#fdf5f7"
+                stroke="#d69aa4"
+                stroke-width="2"
+              />
+              <path
+                d="M140 232 C140 232 30 160 30 85 C30 48 59 24 92 24 C114 24 131 36 140 53 C149 36 166 24 188 24 C221 24 250 48 250 85 C250 160 140 232 140 232 Z"
+                fill="none"
+                stroke="#e8c3ca"
+                stroke-width="1.4"
+              />
+            </svg>
+
+            <!-- Revealed Date Typography Under the Foil -->
+            <div class="heart-revealed-content">
+              <span class="heart-day-name" data-bind="saveTheDate.dayName">MONDAY</span>
+              <span class="heart-day-number" data-bind="saveTheDate.dayNumber">14</span>
+              <span class="heart-month-script" data-bind="saveTheDate.monthName">December</span>
+              <span class="heart-year" data-bind="saveTheDate.year">2026</span>
+            </div>
+
+            <!-- Interactive Glittery Sage-Green Scratch Canvas -->
+            <canvas
+              id="scratch-heart-canvas"
+              class="scratch-heart-canvas"
+              width="280"
+              height="256"
+              aria-label="Scratch heart to reveal wedding date"
+            ></canvas>
+
+            <!-- Burst Sparkle Container -->
+            <div class="scratch-burst" id="scratch-burst" aria-hidden="true"></div>
+          </div>
+
+          <p class="scratch-caption" id="scratch-caption">
+            Scratch the heart to reveal our date
+          </p>
+
+          <button
+            type="button"
+            id="save-date-btn"
+            class="sage-pill-btn save-date-btn"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>SAVE THE DATE</span>
+          </button>
+        </section>
+
+        <!-- --------------------------------------------------------------- -->
+        <!-- SECTION 4: THE CELEBRATIONS — 4 STACKED EVENT CARDS             -->
+        <!-- --------------------------------------------------------------- -->
+        <section class="section-celebrations" id="section-celebrations">
+          <div class="section-header-block reveal-on-scroll">
+            <p class="eyebrow-caps" data-bind="celebrations.eyebrow">JOIN US FOR</p>
+            <h2 class="section-script-heading" data-bind="celebrations.heading">
+              The Celebrations
+            </h2>
+          </div>
+
+          <!-- Dynamically hydrated from WEDDING_CONFIG.celebrations.events -->
+          <div class="celebrations-stack" id="celebrations-stack"></div>
+        </section>
+
+        <!-- --------------------------------------------------------------- -->
+        <!-- SECTION 5: COUNTDOWN ("OUR FOREVER")                            -->
+        <!-- --------------------------------------------------------------- -->
+        <section class="section-countdown reveal-on-scroll" id="section-countdown">
+          <p class="eyebrow-caps" data-bind="countdown.eyebrow">COUNTING DOWN TO</p>
+          <h2 class="section-script-heading" data-bind="countdown.heading">
+            Our Forever
+          </h2>
+
+          <div class="countdown-banner">
+            <!-- Floral Crown SVG Accent -->
+            <div class="countdown-floral-crown" aria-hidden="true">
+              <svg viewBox="0 0 260 56" width="240" height="52">
+                <path d="M22 44 Q130 6 238 44" fill="none" stroke="#d5a36b" stroke-width="1.5" />
+                <circle cx="130" cy="24" r="11" fill="#f3b6c4" stroke="#d9899b" stroke-width="1.2" />
+                <circle cx="130" cy="24" r="5" fill="#fae2e8" />
+                <circle cx="105" cy="28" r="8" fill="#f7ccd6" stroke="#d9899b" stroke-width="1" />
+                <circle cx="155" cy="28" r="8" fill="#f7ccd6" stroke="#d9899b" stroke-width="1" />
+                <path d="M84 32 Q74 22 64 31 Q74 39 84 32 Z" fill="#9fb282" />
+                <path d="M176 32 Q186 22 196 31 Q186 39 176 32 Z" fill="#9fb282" />
+                <circle cx="54" cy="36" r="4" fill="#e9b86c" />
+                <circle cx="206" cy="36" r="4" fill="#e9b86c" />
+              </svg>
+            </div>
+
+            <div class="countdown-grid">
+              <div class="countdown-tile">
+                <span class="cd-value" id="cd-days">00</span>
+                <span class="cd-label">DAYS</span>
+              </div>
+              <div class="countdown-tile">
+                <span class="cd-value" id="cd-hours">00</span>
+                <span class="cd-label">HOURS</span>
+              </div>
+              <div class="countdown-tile">
+                <span class="cd-value" id="cd-minutes">00</span>
+                <span class="cd-label">MINUTES</span>
+              </div>
+              <div class="countdown-tile">
+                <span class="cd-value" id="cd-seconds">00</span>
+                <span class="cd-label">SECONDS</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="countdown-caption" data-bind="countdown.caption">
+            ...until we say &ldquo;I do&rdquo;
+          </p>
+        </section>
+
+        <!-- --------------------------------------------------------------- -->
+        <!-- SECTION 6: PHOTO GALLERY ("OUR MOMENTS")                        -->
+        <!-- --------------------------------------------------------------- -->
+        <section class="section-gallery reveal-on-scroll" id="section-gallery">
+          <p class="eyebrow-caps" data-bind="gallery.eyebrow">CAPTURED WITH LOVE</p>
+          <h2 class="section-script-heading" data-bind="gallery.heading">
+            Our Moments
+          </h2>
+
+          <div class="gallery-stage">
+            <button
+              type="button"
+              id="gallery-prev"
+              class="gallery-nav-btn gallery-prev"
+              aria-label="Previous photo"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <div class="ornate-photo-frame" id="ornate-photo-frame">
+              <!-- Ornate Gold Mughal Corners Accent -->
+              <span class="frame-gem frame-gem-top" aria-hidden="true">✦</span>
+              <span class="frame-gem frame-gem-bottom" aria-hidden="true">✦</span>
+              <div class="photo-viewport">
+                <img
+                  id="gallery-blur-img"
+                  src="assets/images/couple-1.jpg"
+                  alt=""
+                  class="gallery-blur-bg"
+                  aria-hidden="true"
+                />
+                <img
+                  id="gallery-main-img"
+                  src="assets/images/couple-1.jpg"
+                  alt="Couple wedding portrait"
+                  class="gallery-main-img"
+                />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="gallery-next"
+              class="gallery-nav-btn gallery-next"
+              aria-label="Next photo"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="gallery-caption" id="gallery-caption">Together in every tradition</p>
+
+          <div class="gallery-dots" id="gallery-dots" aria-label="Slide pagination"></div>
+
+          <div class="gallery-thumbs" id="gallery-thumbs"></div>
+        </section>
+
+        <!-- --------------------------------------------------------------- -->
+        <!-- SECTION 7: INTERACTIVE RSVP ("WILL YOU JOIN US?")               -->
+        <!-- --------------------------------------------------------------- -->
+        <section class="section-rsvp reveal-on-scroll" id="section-rsvp">
+          <p class="eyebrow-caps" data-bind="rsvp.eyebrow">
+            KINDLY REPLY BY 10 DECEMBER 2026
+          </p>
+          <div class="rose-divider" aria-hidden="true">
+            <span></span><i class="diamond"></i><span></span>
+          </div>
+          <h2 class="section-script-heading" data-bind="rsvp.heading">
+            Will You Join Us?
+          </h2>
+
+          <div class="rsvp-arch-card">
+            <p class="rsvp-subtitle" data-bind="rsvp.subtitle">
+              Your presence will make our day complete.
+            </p>
+
+            <form id="rsvp-form" class="rsvp-form" novalidate>
+              <div class="form-group">
+                <label for="rsvp-name">YOUR NAME</label>
+                <input
+                  type="text"
+                  id="rsvp-name"
+                  name="name"
+                  placeholder="Full name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="rsvp-phone">PHONE NUMBER</label>
+                <input
+                  type="tel"
+                  id="rsvp-phone"
+                  name="phone"
+                  placeholder="+91 98765 43210"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label>WILL YOU BE THERE?</label>
+                <div class="rsvp-choice-row" role="radiogroup" aria-label="Attendance">
+                  <button
+                    type="button"
+                    class="rsvp-choice-btn active"
+                    data-attendance="accept"
+                  >
+                    Joyfully accepts
+                  </button>
+                  <button
+                    type="button"
+                    class="rsvp-choice-btn"
+                    data-attendance="decline"
+                  >
+                    Regretfully decline
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group" id="guest-count-group">
+                <label>NUMBER OF GUESTS</label>
+                <div class="guest-stepper">
+                  <button
+                    type="button"
+                    id="guests-dec"
+                    class="stepper-btn"
+                    aria-label="Decrease guests"
+                  >
+                    &minus;
+                  </button>
+                  <span id="guests-count" class="stepper-value">1</span>
+                  <button
+                    type="button"
+                    id="guests-inc"
+                    class="stepper-btn"
+                    aria-label="Increase guests"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="rsvp-message">A MESSAGE FOR US (optional)</label>
+                <textarea
+                  id="rsvp-message"
+                  name="message"
+                  rows="3"
+                  placeholder="Your blessings &amp; wishes..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="sage-pill-btn rsvp-submit-btn">
+                SEND RSVP
+              </button>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="rsvp-confirmation" class="rsvp-confirmation" hidden>
+              <div class="confirm-badge">✓</div>
+              <h3 class="confirm-title" id="confirm-title">Thank You!</h3>
+              <p class="confirm-text" id="confirm-text">
+                Your RSVP has been lovingly received.
+              </p>
+              <button
+                type="button"
+                id="rsvp-edit-btn"
+                class="outline-pill-btn"
+              >
+                UPDATE RESPONSE
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- --------------------------------------------------------------- -->
+        <!-- SECTION 8: THANK YOU + GARDEN WALKWAY + SEND A BLESSING         -->
+        <!-- --------------------------------------------------------------- -->
+        <section class="section-closing" id="section-closing">
+          <div class="closing-header reveal-on-scroll">
+            <p class="eyebrow-caps" data-bind="closing.eyebrow">
+              WITH LOVE &amp; GRATITUDE
+            </p>
+            <h2 class="section-script-heading closing-thank-you" data-bind="closing.heading">
+              Thank You
+            </h2>
+            <p class="closing-message">
+              <span data-bind="closing.messageLine1">For your love and blessings.</span><br />
+              <span data-bind="closing.messageLine2">Our celebration will not be complete without you.</span>
+            </p>
+            <p class="closing-signoff" data-bind="closing.signOff">With love,</p>
+            <h3 class="closing-names">
+              <span data-bind="couple.groomFirst">Raj</span> &amp;
+              <span data-bind="couple.brideFirst">Nisha</span>
+            </h3>
+            <p class="closing-families" data-bind="couple.familiesLine">
+              &amp; both loving families
+            </p>
+          </div>
+
+          <!-- Full-Bleed Garden Rose-Petal Walkway -->
+          <div class="closing-walkway-scene">
+            <img
+              src="assets/images/closing-walkway.jpg"
+              alt="Rose petal palace garden walkway"
+              class="closing-walkway-img"
+            />
+            <div class="closing-walkway-fade-top"></div>
+            <div class="closing-walkway-fade-bottom"></div>
+
+            <!-- Interactive Send A Blessing Overlay -->
+            <div class="blessing-action-overlay">
+              <p class="eyebrow-caps blessing-action-eyebrow" data-bind="closing.blessingEyebrow">
+                LEAVE US A BLESSING
+              </p>
+              <button
+                type="button"
+                id="send-blessing-btn"
+                class="pill-glass-btn send-blessing-btn"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M12 12c-2-4.5-7.5-7-9.5-3.5-1.5 2.7 1.2 6.3 5 6.8-2.2 1.2-3 4.2-1 5.6 2 1.4 4.8-.6 5.5-3.9.7 3.3 3.5 5.3 5.5 3.9 2-1.4 1.2-4.4-1-5.6 3.8-.5 6.5-4.1 5-6.8C19.5 5 14 7.5 12 12z" />
+                </svg>
+                <span data-bind="closing.blessingButton">SEND A BLESSING</span>
+              </button>
+              <p class="blessing-subtext" data-bind="closing.blessingSubtext">
+                A butterfly will carry it up to us
+              </p>
+              <p class="blessing-quote" id="blessing-quote">
+                &ldquo;May you keep choosing each other, every single day.&rdquo;
+              </p>
+              <p class="closing-footer-date" data-bind="closing.footerDate">
+                Monday, 14 December 2026
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BLESSING COMPOSER MODAL                                             -->
+    <!-- =================================================================== -->
+    <div
+      id="blessing-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="blessing-modal-title"
+      hidden
+    >
+      <div class="modal-card">
+        <button
+          type="button"
+          id="blessing-modal-close"
+          class="modal-close-btn"
+          aria-label="Close blessing dialog"
+        >
+          &times;
+        </button>
+        <p class="eyebrow-caps">SEND YOUR LOVE</p>
+        <h3 id="blessing-modal-title" class="section-script-heading modal-script">
+          Write a Blessing
+        </h3>
+        <form id="blessing-form" class="blessing-form">
+          <input
+            type="text"
+            id="blessing-sender"
+            placeholder="Your name (optional)"
+          />
+          <textarea
+            id="blessing-text"
+            rows="3"
+            placeholder="May you keep choosing each other, every single day..."
+            required
+          ></textarea>
+          <button type="submit" class="sage-pill-btn blessing-modal-submit">
+            RELEASE BUTTERFLY
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <script src="js/wedding-config.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
