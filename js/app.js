@@ -171,6 +171,7 @@
       if (overlay) overlay.classList.add("is-finished");
       document.body.classList.remove("intro-locked");
       document.body.classList.add("hero-revealed");
+      document.dispatchEvent(new CustomEvent("wedding:introRevealed"));
     }
 
     function runOpeningChoreography() {
@@ -689,133 +690,388 @@
   }
 
   // --------------------------------------------------------------------------
-  // 9. INTERACTIVE RSVP FORM
+  // 9. AUTOMATIC FLOATING RSVP POPUP + 3D KITTEN MASCOT + 5 NO ESCAPES
   // --------------------------------------------------------------------------
   function initRsvpForm() {
-    const form = document.getElementById("rsvp-form");
-    const confirmBox = document.getElementById("rsvp-confirmation");
-    const confirmTitle = document.getElementById("confirm-title");
-    const confirmText = document.getElementById("confirm-text");
-    const editBtn = document.getElementById("rsvp-edit-btn");
-    const choiceBtns = document.querySelectorAll(".rsvp-choice-btn");
-    const decBtn = document.getElementById("guests-dec");
-    const incBtn = document.getElementById("guests-inc");
-    const guestsVal = document.getElementById("guests-count");
-    const guestsGroup = document.getElementById("guest-count-group");
+    const modal = document.getElementById("rsvp-modal");
+    const closeBtn = document.getElementById("rsvp-popup-close");
+    const confettiLayer = document.getElementById("rsvp-confetti-layer");
+    const kittenStage = document.getElementById("rsvp-kitten-stage");
+    const heartsFx = document.getElementById("rsvp-hearts-fx");
 
-    if (!form) return;
+    const initialView = document.getElementById("rsvp-initial-view");
+    const yesView = document.getElementById("rsvp-yes-view");
+    const noView = document.getElementById("rsvp-no-view");
 
-    let attendance = "accept";
-    let guests = 1;
+    const arena = document.getElementById("rsvp-choice-arena");
+    const yesBtn = document.getElementById("rsvp-yes-btn");
+    const noSlot = document.getElementById("rsvp-no-slot");
+    const noBtn = document.getElementById("rsvp-no-btn");
+    const escapeBox = document.getElementById("rsvp-escape-box");
+    const escapeMsgEl = document.getElementById("rsvp-escape-msg");
 
-    function syncGuestVisibility() {
-      if (guestsGroup) {
-        guestsGroup.style.display = attendance === "accept" ? "flex" : "none";
+    const noMessageBox = document.getElementById("rsvp-no-message-box");
+    const noMessageEl = document.getElementById("rsvp-no-message");
+    const sadYesBtn = document.getElementById("rsvp-sad-yes-btn");
+    const repeatNoBtn = document.getElementById("rsvp-repeat-no-btn");
+
+    if (!modal || !yesBtn || !noBtn || !kittenStage) return;
+
+    const MAX_NO_ESCAPES = 5;
+    const ESCAPE_MESSAGES = [
+      "Are itni jaldi kya hai? Shaadi me aana toh padega! 😜",
+      "Aise kaise nahi aaoge? Itni aasani se nahi maanenge! 😉",
+      "Arre ye toh upar bhaag gaya! 'Haan' bol do na! 🥰",
+      "Ab niche aa gaya! Thoda toh reham karo yaar! 🥺",
+      "Achha baba pakad liya... ab sach me click karoge? 😿",
+    ];
+
+    const INITIAL_SAD_MESSAGE = [
+      "Are yaar! Itna bhi kya gussa hai? 🥺",
+      "Hamari shaadi me nahi aaoge toh humein bahut bura lagega.",
+      "Please ek baar phir soch lo na! ❤️",
+    ].join("\n\n");
+
+    const REPEAT_NO_MESSAGES = [
+      "Sach me nahi aaoge? 🥺 Hamara intezaar kaun karega?",
+      "Itni bhi kya narazgi hai? Ek baar maan jao na! 😿",
+      "Shaadi me aapki kami bahut khalegi! ❤️",
+      "Are please! Hamari khushi me shamil ho jao na! 🥹",
+      "Ek baar phir soch lo, aapka aana hamare liye bahut khaas hai! ❤️",
+    ];
+
+    let hasOpenedOnce = false;
+    let autoOpenTimer = null;
+    let deferredIntroTimer = null;
+    let readyAfter16s = false;
+
+    let escapeCount = 0;
+    let noUnlocked = false;
+    let noPos = { x: 0, y: 0 };
+    let lastEscapeAt = 0;
+    let peekTimer = null;
+    let sobTimer = null;
+    let repeatNoCount = 0;
+
+    function setKittenState(state, sadVariant = 0) {
+      kittenStage.dataset.state = state;
+      kittenStage.dataset.sadVariant = String(sadVariant);
+      if (state !== "curious") {
+        kittenStage.classList.remove("is-peeking");
       }
     }
 
-    choiceBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        attendance = btn.dataset.attendance;
-        choiceBtns.forEach((b) =>
-          b.classList.toggle("active", b === btn)
+    function triggerSobPulse() {
+      kittenStage.classList.remove("is-sobbing-pulse");
+      void kittenStage.offsetWidth;
+      kittenStage.classList.add("is-sobbing-pulse");
+      clearTimeout(sobTimer);
+      sobTimer = setTimeout(() => {
+        kittenStage.classList.remove("is-sobbing-pulse");
+      }, 460);
+    }
+
+    function spawnHeartBurst() {
+      if (!heartsFx) return;
+      const palette = ["#ea6d8a", "#f58fa3", "#df5a78", "#e5b869"];
+      for (let i = 0; i < 7; i++) {
+        const heart = document.createElement("span");
+        heart.className = "rsvp-fx-heart";
+        const angleSpread = (i - 3) * 22 + (Math.random() * 14 - 7);
+        heart.style.setProperty("--hx", `${angleSpread.toFixed(0)}px`);
+        heart.style.setProperty("--hy", `${(-58 - Math.random() * 38).toFixed(0)}px`);
+        heart.style.setProperty("--hrot", `${(Math.random() * 36 - 18).toFixed(0)}deg`);
+        heart.style.setProperty("--heart-dur", `${(1.3 + Math.random() * 0.55).toFixed(2)}s`);
+        heart.style.color = palette[i % palette.length];
+        heart.innerHTML =
+          '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+        heartsFx.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+    }
+
+    function spawnConfetti() {
+      if (!confettiLayer) return;
+      const colors = ["#e48ca0", "#d4a464", "#849862", "#f6b2c2", "#f4d18c", "#d96582"];
+      for (let i = 0; i < 30; i++) {
+        const piece = document.createElement("span");
+        piece.className = "rsvp-confetti-piece";
+        const sizeW = 7 + Math.floor(Math.random() * 6);
+        const sizeH = 10 + Math.floor(Math.random() * 8);
+        const isImmediateWave = i < 14;
+        piece.style.left = `${(4 + Math.random() * 92).toFixed(1)}vw`;
+        piece.style.top = isImmediateWave
+          ? `${(4 + Math.random() * 20).toFixed(1)}vh`
+          : "-14px";
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.setProperty("--cw", `${sizeW}px`);
+        piece.style.setProperty("--ch", `${sizeH}px`);
+        piece.style.setProperty("--cdrift", `${(Math.random() * 110 - 55).toFixed(0)}px`);
+        piece.style.setProperty("--crot", `${(320 + Math.random() * 440).toFixed(0)}deg`);
+        piece.style.setProperty("--cdur", `${(2.0 + Math.random() * 1.2).toFixed(2)}s`);
+        piece.style.setProperty(
+          "--cdelay",
+          isImmediateWave ? "0s" : `${(0.12 + Math.random() * 0.4).toFixed(2)}s`
         );
-        syncGuestVisibility();
-      });
-    });
-
-    if (decBtn && incBtn && guestsVal) {
-      decBtn.addEventListener("click", () => {
-        guests = Math.max(1, guests - 1);
-        guestsVal.textContent = String(guests);
-      });
-      incBtn.addEventListener("click", () => {
-        guests = Math.min(12, guests + 1);
-        guestsVal.textContent = String(guests);
-      });
-    }
-
-    function showConfirmation(data) {
-      form.hidden = true;
-      confirmBox.hidden = false;
-      if (confirmTitle) {
-        confirmTitle.textContent =
-          data.attendance === "accept"
-            ? `Thank You, ${data.name}!`
-            : `We'll Miss You, ${data.name}`;
-      }
-      if (confirmText) {
-        confirmText.textContent =
-          data.attendance === "accept"
-            ? `We are delighted to welcome ${data.guests} ${data.guests > 1 ? "guests" : "guest"} to celebrate with us.`
-            : "Thank you for letting us know. Your warm wishes mean the world to us.";
-      }
-    }
-
-    // Restore saved RSVP if present
-    try {
-      const saved = localStorage.getItem("wedding_rsvp_v1");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.name) {
-          document.getElementById("rsvp-name").value = parsed.name;
-          document.getElementById("rsvp-phone").value = parsed.phone || "";
-          document.getElementById("rsvp-message").value = parsed.message || "";
-          attendance = parsed.attendance || "accept";
-          guests = parsed.guests || 1;
-          if (guestsVal) guestsVal.textContent = String(guests);
-          choiceBtns.forEach((b) =>
-            b.classList.toggle("active", b.dataset.attendance === attendance)
-          );
-          syncGuestVisibility();
+        if (i % 4 === 0) {
+          piece.style.borderRadius = "50%";
         }
+        confettiLayer.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
       }
-    } catch (_) {
-      // Ignore storage errors
     }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById("rsvp-name");
-      const phoneInput = document.getElementById("rsvp-phone");
-      const messageInput = document.getElementById("rsvp-message");
+    function getSafeBounds() {
+      const arenaRect = arena.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+      const noW = noBtn.offsetWidth || 146;
+      const noH = noBtn.offsetHeight || 48;
+      const arenaW = arena.clientWidth || arenaRect.width;
+      const fallbackH = window.innerWidth <= 380 ? 174 : 186;
+      const arenaH = Math.max(arena.clientHeight, fallbackH);
 
-      const name = nameInput.value.trim();
-      const phone = phoneInput.value.trim();
-      if (!name) {
-        nameInput.focus();
-        showToast("Please enter your full name.");
-        return;
+      const pad = 4;
+      const minX = pad;
+      const maxX = Math.max(pad, arenaW - noW - pad);
+      const yesBottom = yesRect.bottom - arenaRect.top + 10;
+      const maxY = Math.max(pad, arenaH - noH - pad);
+      const minY = Math.min(Math.max(pad, yesBottom), maxY);
+      return { minX, maxX, minY, maxY, noW, noH };
+    }
+
+    function computeEscapeSpot(attemptNumber) {
+      const { minX, maxX, minY, maxY } = getSafeBounds();
+      const centerX = (minX + maxX) * 0.5;
+      const midY = (minY + maxY) * 0.5;
+
+      // Attempt 1: Move Right
+      if (attemptNumber === 1) {
+        return { x: maxX, y: Math.min(maxY, Math.max(minY, midY - 6)) };
       }
-      if (!phone) {
-        phoneInput.focus();
-        showToast("Please enter your phone number.");
-        return;
+      // Attempt 2: Move Left
+      if (attemptNumber === 2) {
+        return { x: minX, y: Math.min(maxY, midY + 8) };
+      }
+      // Attempt 3: Move Up
+      if (attemptNumber === 3) {
+        return { x: Math.min(maxX, minX + (maxX - minX) * 0.22), y: minY };
+      }
+      // Attempt 4: Move Down
+      if (attemptNumber === 4) {
+        return { x: centerX, y: maxY };
       }
 
-      const payload = {
-        name,
-        phone,
-        attendance,
-        guests: attendance === "accept" ? guests : 0,
-        message: messageInput.value.trim(),
-        submittedAt: new Date().toISOString(),
-      };
+      // Attempt 5: Random safe position well away from current spot
+      const candidates = [
+        { x: maxX, y: minY },
+        { x: minX, y: minY },
+        { x: maxX, y: maxY },
+        { x: minX, y: maxY },
+        { x: centerX, y: minY },
+        { x: Math.min(maxX, minX + (maxX - minX) * 0.78), y: midY },
+        { x: Math.min(maxX, minX + (maxX - minX) * 0.22), y: midY },
+      ];
+      const far = candidates.filter((c) => Math.hypot(c.x - noPos.x, c.y - noPos.y) >= 48);
+      const pool = far.length > 0 ? far : candidates;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
 
+    function triggerNoEscape() {
+      if (noUnlocked || escapeCount >= MAX_NO_ESCAPES || !arena) return;
+      const now = Date.now();
+      if (now - lastEscapeAt < 180) return;
+      lastEscapeAt = now;
+
+      escapeCount += 1;
+
+      if (escapeBox && escapeMsgEl) {
+        escapeMsgEl.textContent =
+          ESCAPE_MESSAGES[Math.min(escapeCount - 1, ESCAPE_MESSAGES.length - 1)];
+        escapeBox.hidden = false;
+        escapeBox.classList.remove("is-refreshing");
+        void escapeBox.offsetWidth;
+        escapeBox.classList.add("is-refreshing");
+      }
+
+      if (!noBtn.classList.contains("is-escaping")) {
+        const arenaRect = arena.getBoundingClientRect();
+        const noRect = noBtn.getBoundingClientRect();
+        const startX = noRect.left - arenaRect.left;
+        const startY = noRect.top - arenaRect.top;
+
+        if (noSlot) noSlot.style.height = `${noRect.height}px`;
+        noBtn.style.width = `${noRect.width}px`;
+        noPos = { x: startX, y: startY };
+        noBtn.style.transform = `translate3d(${startX.toFixed(1)}px, ${startY.toFixed(1)}px, 0)`;
+        arena.classList.add("is-dodging");
+        noBtn.classList.add("is-escaping");
+        void noBtn.offsetWidth;
+      }
+
+      const next = computeEscapeSpot(escapeCount);
+      noPos = next;
+      noBtn.style.transform = `translate3d(${next.x.toFixed(1)}px, ${next.y.toFixed(1)}px, 0)`;
+
+      if (kittenStage.dataset.state === "curious") {
+        kittenStage.classList.add("is-peeking");
+        clearTimeout(peekTimer);
+        peekTimer = setTimeout(() => {
+          kittenStage.classList.remove("is-peeking");
+        }, 420);
+      }
+
+      if (escapeCount >= MAX_NO_ESCAPES) {
+        noUnlocked = true;
+        noBtn.classList.add("is-caught");
+      }
+    }
+
+    function showYesConfirmation() {
+      if (initialView) initialView.hidden = true;
+      if (noView) noView.hidden = true;
+      if (yesView) yesView.hidden = false;
+      setKittenState("happy", 0);
+      spawnHeartBurst();
+      spawnConfetti();
       try {
-        localStorage.setItem("wedding_rsvp_v1", JSON.stringify(payload));
+        localStorage.setItem(
+          "wedding_rsvp_v1",
+          JSON.stringify({ attendance: "accept", submittedAt: new Date().toISOString() })
+        );
       } catch (_) {}
+    }
 
-      showConfirmation(payload);
-      showToast("Your RSVP has been sent with love!");
+    function showNoSadView(messageText, sadVariant) {
+      if (initialView) initialView.hidden = true;
+      if (yesView) yesView.hidden = true;
+      if (noView) noView.hidden = false;
+      setKittenState("sad", sadVariant);
+      triggerSobPulse();
+
+      if (noMessageEl) {
+        noMessageEl.textContent = messageText;
+      }
+      if (noMessageBox) {
+        noMessageBox.classList.remove("is-refreshing");
+        void noMessageBox.offsetWidth;
+        noMessageBox.classList.add("is-refreshing");
+      }
+    }
+
+    function openPopup() {
+      if (hasOpenedOnce || !readyAfter16s) return;
+      if (document.body.classList.contains("intro-locked")) return;
+      const doors = document.getElementById("doors-container");
+      const overlay = document.getElementById("intro-overlay");
+      if (
+        doors &&
+        overlay &&
+        doors.classList.contains("is-opening") &&
+        !overlay.classList.contains("is-finished")
+      ) {
+        clearTimeout(deferredIntroTimer);
+        deferredIntroTimer = setTimeout(openPopup, 450);
+        return;
+      }
+
+      const blessingModal = document.getElementById("blessing-modal");
+      if (blessingModal && !blessingModal.hidden) return;
+
+      hasOpenedOnce = true;
+      clearTimeout(autoOpenTimer);
+      clearTimeout(deferredIntroTimer);
+
+      setKittenState("curious", 0);
+      modal.hidden = false;
+      document.body.classList.add("rsvp-modal-open");
+    }
+
+    function closePopup() {
+      modal.hidden = true;
+      document.body.classList.remove("rsvp-modal-open");
+    }
+
+    // Event Bindings
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closePopup);
+    }
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closePopup();
     });
 
-    if (editBtn) {
-      editBtn.addEventListener("click", () => {
-        confirmBox.hidden = true;
-        form.hidden = false;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) {
+        closePopup();
+      }
+    });
+
+    yesBtn.addEventListener("click", showYesConfirmation);
+
+    if (sadYesBtn) {
+      sadYesBtn.addEventListener("click", showYesConfirmation);
+    }
+
+    noBtn.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse" || e.pointerType === "pen") {
+        triggerNoEscape();
+      }
+    });
+
+    noBtn.addEventListener("click", (e) => {
+      if (!noUnlocked) {
+        e.preventDefault();
+        triggerNoEscape();
+        return;
+      }
+      repeatNoCount = 0;
+      showNoSadView(INITIAL_SAD_MESSAGE, 0);
+    });
+
+    if (repeatNoBtn) {
+      repeatNoBtn.addEventListener("click", () => {
+        const msg = REPEAT_NO_MESSAGES[repeatNoCount % REPEAT_NO_MESSAGES.length];
+        const variant = (repeatNoCount % 4) + 1;
+        repeatNoCount += 1;
+        showNoSadView(msg, variant);
       });
     }
+
+    window.addEventListener("resize", () => {
+      if (!arena || !noBtn.classList.contains("is-escaping")) return;
+      const { minX, maxX, minY, maxY } = getSafeBounds();
+      noPos = {
+        x: Math.min(Math.max(minX, noPos.x), maxX),
+        y: Math.min(Math.max(minY, noPos.y), maxY),
+      };
+      noBtn.style.transform = `translate3d(${noPos.x.toFixed(1)}px, ${noPos.y.toFixed(1)}px, 0)`;
+    });
+
+    // Popup must appear strictly 16 seconds after the site opens (never before)
+    function startSiteOpenTimer() {
+      clearTimeout(autoOpenTimer);
+      autoOpenTimer = setTimeout(() => {
+        readyAfter16s = true;
+        openPopup();
+      }, 16000);
+    }
+
+    if (document.readyState === "complete") {
+      startSiteOpenTimer();
+    } else {
+      window.addEventListener("load", startSiteOpenTimer, { once: true });
+    }
+
+    // If visitor opens the doors after 16s have already elapsed, open once inside
+    document.addEventListener(
+      "wedding:introRevealed",
+      () => {
+        if (readyAfter16s && !hasOpenedOnce) {
+          openPopup();
+        }
+      },
+      { once: true }
+    );
   }
 
   // --------------------------------------------------------------------------

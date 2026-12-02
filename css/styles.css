@@ -32,6 +32,7 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-caps: "Cinzel", "Cormorant Garamond", serif;
   --font-devanagari: "Tiro Devanagari Sanskrit", serif;
+  --font-hindi: "Segoe UI", system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
 
   /* Layout */
   --shell-width: 440px;
@@ -1648,185 +1649,1071 @@ body.hero-revealed .hero-scroll-btn {
 }
 
 /* ==========================================================================
-   SECTION 7: RSVP ("WILL YOU JOIN US?")
+   FLOATING RSVP POPUP MODAL + 3D KITTEN MASCOT
    ========================================================================== */
-.section-rsvp {
-  padding: 12px 22px 62px;
-  text-align: center;
-}
-
-.rsvp-arch-card {
-  position: relative;
-  margin-top: 22px;
-  padding: 38px 22px 30px;
-  background: var(--bg-card-soft);
-  border-radius: 175px 175px 24px 24px;
-  border: 1.5px solid var(--rose-border);
-  box-shadow: var(--shadow-card);
-  text-align: left;
-}
-
-.rsvp-arch-card::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border-radius: 168px 168px 18px 18px;
-  border: 1px solid var(--rose-border-light);
-  pointer-events: none;
-}
-
-.rsvp-subtitle {
-  margin: 0 0 22px;
-  text-align: center;
-  font-size: 16px;
-  font-style: italic;
-  color: var(--ink-secondary);
-}
-
-.rsvp-form {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.form-group label {
-  font-family: var(--font-caps);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  color: var(--ink-secondary);
-  padding-left: 4px;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 12px 16px;
-  border-radius: 14px;
-  border: 1px solid var(--rose-border-light);
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--ink-primary);
-  font-size: 15px;
-  outline: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: #be9ba2;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: var(--sage-accent);
-  box-shadow: 0 0 0 3px rgba(127, 145, 96, 0.14);
-}
-
-.rsvp-choice-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.rsvp-choice-btn {
-  padding: 11px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--rose-border-light);
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--ink-secondary);
-  font-size: 13px;
-  font-style: italic;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.rsvp-choice-btn.active {
-  background: linear-gradient(135deg, #8a9c6b 0%, var(--sage-accent) 100%);
-  border-color: var(--sage-accent);
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(107, 125, 79, 0.24);
-}
-
-.guest-stepper {
-  display: grid;
-  grid-template-columns: 44px 1fr 44px;
-  align-items: center;
-  border-radius: 14px;
-  border: 1px solid var(--rose-border-light);
-  background: rgba(255, 255, 255, 0.85);
+body.rsvp-modal-open {
   overflow: hidden;
 }
 
-.stepper-btn {
-  height: 44px;
-  border: none;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-size: 18px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.stepper-btn:hover {
-  background: rgba(247, 226, 230, 0.5);
-}
-
-.stepper-value {
-  text-align: center;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--ink-primary);
-}
-
-.rsvp-submit-btn {
-  margin-top: 6px;
-  width: 100%;
-  padding: 14px 24px;
-}
-
-.rsvp-confirmation {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 18px 8px 8px;
-}
-
-.confirm-badge {
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 14px;
-  border-radius: 50%;
-  background: var(--sage-accent);
-  color: #fff;
-  font-size: 24px;
+.rsvp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(107, 125, 79, 0.28);
+  padding: 14px;
+  background: rgba(52, 20, 28, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: rsvpBackdropIn 0.32s ease forwards;
 }
 
-.confirm-title {
-  margin: 0 0 8px;
-  font-family: var(--font-script);
-  font-size: 40px;
-  font-weight: 400;
+.rsvp-modal-backdrop[hidden] {
+  display: none;
+}
+
+.rsvp-confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rsvp-confetti-piece {
+  position: fixed;
+  top: -18px;
+  width: var(--cw, 9px);
+  height: var(--ch, 14px);
+  border-radius: 3px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: rsvpConfettiFall var(--cdur, 2.8s) cubic-bezier(0.22, 0.72, 0.38, 1)
+    var(--cdelay, 0s) both;
+}
+
+.rsvp-popup-card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 430px;
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 26px 22px 24px;
+  border-radius: 28px;
+  border: 1.5px solid var(--rose-border);
+  background: linear-gradient(172deg, #fffafb 0%, #fdf1f4 58%, #fae5eb 100%);
+  box-shadow: 0 28px 68px rgba(52, 18, 28, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+  text-align: center;
+  animation: rsvpCardPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.rsvp-popup-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 22px;
+  border: 1px solid rgba(215, 156, 167, 0.48);
+  pointer-events: none;
+}
+
+.rsvp-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--rose-border-light);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-secondary);
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(90, 42, 52, 0.1);
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.rsvp-popup-close:hover {
+  background: #ffffff;
+  color: var(--ink-primary);
+  transform: scale(1.06);
+}
+
+@keyframes rsvpBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rsvpCardPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rsvpConfettiFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(var(--cdrift, 40px), 104vh, 0) rotate(var(--crot, 520deg));
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   3D KITTEN MASCOT STAGE & EMOTIONAL STATES
+   ========================================================================== */
+.rsvp-mascot-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 4px;
+  padding-top: 2px;
+  text-align: center;
+}
+
+.rsvp-hearts-fx {
+  position: absolute;
+  inset: -8px 0 12px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+.rsvp-fx-heart {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: rsvpBurstHeart var(--heart-dur, 1.6s) cubic-bezier(0.22, 0.85, 0.36, 1)
+    forwards;
+}
+
+@keyframes rsvpBurstHeart {
+  0% {
+    transform: translate(-50%, 0) scale(0.45) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--hx, 24px)), var(--hy, -74px))
+      scale(1.1) rotate(var(--hrot, 14deg));
+    opacity: 0;
+  }
+}
+
+.rsvp-kitten-svg {
+  width: min(168px, 44vw);
+  max-width: 174px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Smooth GPU-composited defaults for articulated SVG groups */
+.kitten-rig-pivot,
+.kitten-head-pivot,
+.kitten-ear-left-pivot,
+.kitten-ear-right-pivot,
+.kitten-tail-pivot,
+.kitten-paw-left-pivot,
+.kitten-paw-right-pivot,
+.kitten-eyelid-pivot,
+.kitten-floor-shadow {
+  will-change: transform, opacity;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.22s ease;
+}
+
+.kitten-cheek-blush {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.eyes-open,
+.eyes-happy,
+.eyes-watery,
+.kitten-tears,
+.mouth-curious,
+.mouth-happy,
+.mouth-sad,
+.kitten-celebration,
+.kitten-paw-beans {
+  transition: opacity 0.22s ease;
+}
+
+/* STATE 1: INITIAL / CURIOUS */
+.rsvp-mascot-stage[data-state="curious"] .eyes-open,
+.rsvp-mascot-stage[data-state="curious"] .mouth-curious {
+  opacity: 1;
+}
+
+.rsvp-mascot-stage[data-state="curious"] .eyes-happy,
+.rsvp-mascot-stage[data-state="curious"] .eyes-watery,
+.rsvp-mascot-stage[data-state="curious"] .kitten-tears,
+.rsvp-mascot-stage[data-state="curious"] .mouth-happy,
+.rsvp-mascot-stage[data-state="curious"] .mouth-sad,
+.rsvp-mascot-stage[data-state="curious"] .kitten-celebration {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvp-mascot-stage[data-state="curious"] .kitten-rig-pivot {
+  animation: kittenIdleBreath 3.4s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="curious"] .kitten-head-pivot {
+  animation: kittenCuriousHeadTilt 4.2s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="curious"] .kitten-eyelid-pivot {
+  animation: kittenNaturalBlink 6.4s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="curious"] .kitten-ear-left-pivot {
+  animation: kittenEarTwitch 5.6s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="curious"] .kitten-tail-pivot {
+  animation: kittenCuriousTail 3.8s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="curious"].is-peeking .kitten-head-pivot {
+  animation: none;
+  transform: rotate(6deg) translateY(-2px);
+}
+
+.rsvp-mascot-stage[data-state="curious"].is-peeking .kitten-ear-right-pivot {
+  transform: rotate(9deg);
+}
+
+/* STATE 2: YES / HAPPY */
+.rsvp-mascot-stage[data-state="happy"] .eyes-happy,
+.rsvp-mascot-stage[data-state="happy"] .mouth-happy,
+.rsvp-mascot-stage[data-state="happy"] .kitten-celebration,
+.rsvp-mascot-stage[data-state="happy"] .kitten-paw-beans {
+  opacity: 1;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .eyes-open,
+.rsvp-mascot-stage[data-state="happy"] .eyes-watery,
+.rsvp-mascot-stage[data-state="happy"] .kitten-tears,
+.rsvp-mascot-stage[data-state="happy"] .mouth-curious,
+.rsvp-mascot-stage[data-state="happy"] .mouth-sad {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .kitten-cheek-blush {
+  opacity: 0.95;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .kitten-rig-pivot {
+  animation: kittenJoyJump 1.45s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .kitten-floor-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kittenJoyShadow 1.45s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .kitten-head-pivot {
+  animation: kittenHappyHead 1.45s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .kitten-ear-left-pivot {
+  animation: kittenHappyEarLeft 0.725s ease-in-out infinite alternate;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .kitten-ear-right-pivot {
+  animation: kittenHappyEarRight 0.725s ease-in-out infinite alternate;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .kitten-paw-left-pivot {
+  animation: kittenHappyPawLeft 1.45s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .kitten-paw-right-pivot {
+  animation: kittenHappyPawRight 1.45s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .kitten-tail-pivot {
+  animation: kittenHappyTail 0.65s ease-in-out infinite alternate;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .k-heart {
+  animation: kittenHeartFloat 2.4s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .k-heart-2 {
+  animation-delay: 0.45s;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .k-heart-3 {
+  animation-delay: 0.9s;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .k-heart-4 {
+  animation-delay: 1.35s;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .k-heart-5 {
+  animation-delay: 0.7s;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .k-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kittenSparkleTwinkle 1.6s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .k-sparkle-2 {
+  animation-delay: 0.4s;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .k-sparkle-3 {
+  animation-delay: 0.8s;
+}
+
+.rsvp-mascot-stage[data-state="happy"] .k-sparkle-4 {
+  animation-delay: 1.2s;
+}
+
+/* STATE 3: NO / SAD */
+.rsvp-mascot-stage[data-state="sad"] .eyes-open,
+.rsvp-mascot-stage[data-state="sad"] .eyes-watery,
+.rsvp-mascot-stage[data-state="sad"] .kitten-tears,
+.rsvp-mascot-stage[data-state="sad"] .mouth-sad {
+  opacity: 1;
+}
+
+.rsvp-mascot-stage[data-state="sad"] .eyes-happy,
+.rsvp-mascot-stage[data-state="sad"] .eyes-orbital-crease,
+.rsvp-mascot-stage[data-state="sad"] .mouth-curious,
+.rsvp-mascot-stage[data-state="sad"] .mouth-happy,
+.rsvp-mascot-stage[data-state="sad"] .kitten-celebration {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvp-mascot-stage[data-state="sad"] .kitten-rig-pivot {
+  animation: kittenSadSniffle 2.3s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="sad"] .kitten-head-pivot {
+  animation: kittenSadHead 2.3s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="sad"] .kitten-ear-left-pivot {
+  transform: rotate(-15deg);
+}
+
+.rsvp-mascot-stage[data-state="sad"] .kitten-ear-right-pivot {
+  transform: rotate(15deg);
+}
+
+.rsvp-mascot-stage[data-state="sad"] .kitten-tail-pivot {
+  transform: rotate(14deg);
+}
+
+.rsvp-mascot-stage[data-state="sad"] .kitten-eyelid-pivot {
+  animation: kittenSadBlink 7.6s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="sad"] .water-shimmer {
+  animation: kittenWaterShimmer 1.9s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="sad"] .tear-drop-left {
+  animation: kittenTearTrickle 2.4s ease-in infinite;
+}
+
+.rsvp-mascot-stage[data-state="sad"] .tear-drop-right {
+  animation: kittenTearTrickle 2.4s ease-in infinite 1.15s;
+}
+
+.rsvp-mascot-stage[data-state="sad"] .mouth-sad {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kittenSadQuiver 2.3s ease-in-out infinite;
+}
+
+/* KITTEN KEYFRAMES (GPU transform & opacity only) */
+@keyframes kittenIdleBreath {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-1.5px) scale(1.01, 0.992);
+  }
+}
+
+@keyframes kittenCuriousHeadTilt {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(-1px);
+  }
+}
+
+@keyframes kittenNaturalBlink {
+  0%, 28%, 34%, 72%, 78%, 82%, 88%, 100% {
+    transform: scaleY(0);
+  }
+  31%, 75%, 85% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes kittenEarTwitch {
+  0%, 74%, 84%, 100% {
+    transform: rotate(0deg);
+  }
+  78% {
+    transform: rotate(-9deg);
+  }
+  81% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes kittenCuriousTail {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes kittenJoyJump {
+  0%, 100% {
+    transform: translateY(0) scale(1.04, 0.94);
+  }
+  18% {
+    transform: translateY(-20px) scale(0.96, 1.05);
+  }
+  36% {
+    transform: translateY(-2px) scale(1.03, 0.96);
+  }
+  54% {
+    transform: translateY(-15px) scale(0.97, 1.04);
+  }
+  74% {
+    transform: translateY(0) scale(1.02, 0.97);
+  }
+}
+
+@keyframes kittenJoyShadow {
+  0%, 100% {
+    transform: scale(1.04, 1);
+    opacity: 1;
+  }
+  18% {
+    transform: scale(0.68, 0.78);
+    opacity: 0.45;
+  }
+  36% {
+    transform: scale(1, 0.96);
+    opacity: 0.9;
+  }
+  54% {
+    transform: scale(0.75, 0.84);
+    opacity: 0.55;
+  }
+  74% {
+    transform: scale(1.02, 1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes kittenHappyHead {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  25% {
+    transform: rotate(4deg) translateY(-1.5px);
+  }
+  55% {
+    transform: rotate(-4deg) translateY(-1px);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes kittenHappyEarLeft {
+  0% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(11deg);
+  }
+}
+
+@keyframes kittenHappyEarRight {
+  0% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(-11deg);
+  }
+}
+
+@keyframes kittenHappyPawLeft {
+  0%, 100% {
+    transform: translate(-5px, -8px) rotate(32deg);
+  }
+  25%, 54% {
+    transform: translate(-9px, -13px) rotate(48deg);
+  }
+}
+
+@keyframes kittenHappyPawRight {
+  0%, 100% {
+    transform: translate(5px, -8px) rotate(-32deg);
+  }
+  25%, 54% {
+    transform: translate(9px, -13px) rotate(-48deg);
+  }
+}
+
+@keyframes kittenHappyTail {
+  0% {
+    transform: rotate(-12deg);
+  }
+  100% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes kittenHeartFloat {
+  0% {
+    transform: translateY(10px) scale(0.84);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-18px) scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes kittenSparkleTwinkle {
+  0%, 100% {
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.15) rotate(20deg);
+    opacity: 1;
+  }
+}
+
+@keyframes kittenSadSniffle {
+  0%, 100% {
+    transform: translateY(1px) scale(1.01, 0.99);
+  }
+  35% {
+    transform: translateY(3.5px) scale(1.025, 0.97);
+  }
+  52% {
+    transform: translateY(2px) scale(1.015, 0.985);
+  }
+  65% {
+    transform: translateY(3.2px) scale(1.02, 0.975);
+  }
+}
+
+@keyframes kittenSadHead {
+  0%, 100% {
+    transform: translateY(2.5px) rotate(-4deg);
+  }
+  40% {
+    transform: translateY(4px) rotate(-5.5deg);
+  }
+  60% {
+    transform: translateY(3px) rotate(-3.5deg);
+  }
+}
+
+@keyframes kittenSadBlink {
+  0%, 44%, 52%, 100% {
+    transform: scaleY(0);
+  }
+  48% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes kittenWaterShimmer {
+  0%, 100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes kittenTearTrickle {
+  0% {
+    transform: translateY(-2px) scale(0.55);
+    opacity: 0;
+  }
+  18% {
+    transform: translateY(0) scale(1);
+    opacity: 0.95;
+  }
+  78% {
+    transform: translateY(14px) scale(0.92);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(19px) scale(0.65);
+    opacity: 0;
+  }
+}
+
+@keyframes kittenSadQuiver {
+  0%, 100% {
+    transform: translateY(0) scaleX(1);
+  }
+  40% {
+    transform: translateY(0.8px) scaleX(0.95);
+  }
+  58% {
+    transform: translateY(0) scaleX(1.02);
+  }
+}
+
+/* Sad expression micro-variations for repeated NO clicks */
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="1"] .kitten-head-pivot {
+  animation: kittenSadHeadDeep 2s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="1"] .kitten-ear-left-pivot {
+  transform: rotate(-19deg);
+}
+
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="1"] .kitten-ear-right-pivot {
+  transform: rotate(19deg);
+}
+
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="2"] .kitten-head-pivot {
+  animation: kittenSadShake 1.9s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="2"] .tear-drop-left,
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="2"] .tear-drop-right {
+  animation-duration: 1.85s;
+}
+
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="3"] .kitten-head-pivot {
+  animation: kittenSadPlead 2.1s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="3"] .water-shimmer {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.06);
+}
+
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="4"] .kitten-rig-pivot {
+  animation: kittenSadHuddle 1.8s ease-in-out infinite;
+}
+
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="4"] .tear-drop-left {
+  animation-duration: 1.65s;
+}
+
+.rsvp-mascot-stage[data-state="sad"][data-sad-variant="4"] .tear-drop-right {
+  animation-duration: 1.65s;
+  animation-delay: 0.7s;
+}
+
+.rsvp-mascot-stage.is-sobbing-pulse .rsvp-kitten-svg {
+  animation: kittenSobPulse 0.42s ease;
+}
+
+@keyframes kittenSadHeadDeep {
+  0%, 100% {
+    transform: translateY(4px) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(-10deg);
+  }
+}
+
+@keyframes kittenSadShake {
+  0%, 100% {
+    transform: translateY(3px) rotate(-4deg);
+  }
+  25% {
+    transform: translateY(3.5px) rotate(-8deg);
+  }
+  75% {
+    transform: translateY(3.5px) rotate(1deg);
+  }
+}
+
+@keyframes kittenSadPlead {
+  0%, 100% {
+    transform: translateY(1.5px) rotate(4deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(6.5deg);
+  }
+}
+
+@keyframes kittenSadHuddle {
+  0%, 100% {
+    transform: translateY(2px) scale(0.99, 0.975);
+  }
+  50% {
+    transform: translateY(4.5px) scale(1.01, 0.955);
+  }
+}
+
+@keyframes kittenSobPulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.96, 1.04) translateY(-2px);
+  }
+  70% {
+    transform: scale(1.03, 0.97) translateY(2px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   RSVP POPUP VIEWS, HINDI TYPOGRAPHY & ESCAPE ARENA
+   ========================================================================== */
+.rsvp-view {
+  position: relative;
+  z-index: 2;
+}
+
+.rsvp-view[hidden] {
+  display: none;
+}
+
+.rsvp-lead-hindi {
+  margin: 2px 0 8px;
+  font-family: var(--font-hindi);
+  font-size: clamp(16px, 4.4vw, 18.5px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.rsvp-question-hindi {
+  margin: 0 0 18px;
+  font-family: var(--font-hindi);
+  font-size: clamp(20px, 5.5vw, 24px);
+  font-weight: 700;
+  line-height: 1.42;
   color: var(--ink-primary);
 }
 
-.confirm-text {
-  margin: 0 0 20px;
-  font-size: 15px;
-  line-height: 1.6;
+.rsvp-choice-arena {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 112px;
+}
+
+.rsvp-choice-arena.is-dodging {
+  min-height: 180px;
+}
+
+.rsvp-escape-box {
+  padding: 11px 14px;
+  margin: 0 0 14px;
+}
+
+.rsvp-escape-box[hidden] {
+  display: none;
+}
+
+.rsvp-escape-msg {
+  margin: 0;
+  font-family: var(--font-hindi);
+  font-size: clamp(14.5px, 4vw, 16.5px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.rsvp-yes-slot,
+.rsvp-no-slot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.rsvp-popup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: var(--font-hindi);
+  font-size: clamp(15px, 4.1vw, 17px);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+
+.rsvp-yes-btn {
+  width: min(100%, 286px);
+  border: none;
+  background: linear-gradient(135deg, #879d65 0%, #687b4b 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(96, 117, 67, 0.3);
+}
+
+.rsvp-yes-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(96, 117, 67, 0.36);
+}
+
+.rsvp-yes-btn:active {
+  transform: scale(0.97);
+}
+
+.rsvp-no-btn {
+  min-width: 146px;
+  border: 1.5px solid var(--rose-border);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink-primary);
+  box-shadow: 0 6px 16px rgba(110, 58, 70, 0.12);
+}
+
+.rsvp-no-btn:hover {
+  background: #ffffff;
+  border-color: #c87b8b;
+}
+
+.rsvp-no-btn.is-escaping {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  will-change: transform;
+  box-shadow: 0 10px 20px rgba(110, 58, 70, 0.16);
+}
+
+.rsvp-no-btn.is-caught {
+  border-color: #c97f8f;
+  background: #fff6f8;
+}
+
+/* YES Confirmation View */
+.rsvp-yes-view {
+  animation: rsvpMsgPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.rsvp-confirmed-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 18px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #879d65 0%, #687b4b 100%);
+  color: #ffffff;
+  font-family: var(--font-caps);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  box-shadow: 0 8px 18px rgba(96, 117, 67, 0.25);
+}
+
+.rsvp-yes-headline {
+  margin: 0 0 10px;
+  font-family: var(--font-hindi);
+  font-size: clamp(22px, 5.8vw, 26px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.rsvp-yes-body {
+  margin: 0 0 6px;
+  font-family: var(--font-hindi);
+  font-size: clamp(17px, 4.6vw, 20px);
+  font-weight: 600;
+  line-height: 1.55;
   color: var(--ink-secondary);
+}
+
+/* NO / SAD View & Rotating Emotional Messages */
+.rsvp-no-message-box {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--rose-border-light);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 20px rgba(120, 62, 74, 0.08);
+}
+
+.rsvp-no-message-box.is-refreshing {
+  animation: rsvpMsgPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rsvp-no-message {
+  margin: 0;
+  font-family: var(--font-hindi);
+  font-size: clamp(16.5px, 4.5vw, 19.5px);
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  white-space: pre-line;
+}
+
+.rsvp-sad-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.rsvp-repeat-no-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: clamp(14.5px, 3.9vw, 16px);
+}
+
+@keyframes rsvpMsgPop {
+  0% {
+    opacity: 0.35;
+    transform: translateY(6px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 380px) {
+  .rsvp-modal-backdrop {
+    padding: 10px;
+  }
+
+  .rsvp-popup-card {
+    max-height: calc(100dvh - 20px);
+    padding: 22px 15px 20px;
+    border-radius: 24px;
+  }
+
+  .rsvp-popup-card::before {
+    inset: 6px;
+    border-radius: 18px;
+  }
+
+  .rsvp-kitten-svg {
+    width: min(142px, 42vw);
+  }
+
+  .rsvp-lead-hindi {
+    font-size: 15.5px;
+  }
+
+  .rsvp-question-hindi {
+    font-size: 19px;
+    margin-bottom: 14px;
+  }
+
+  .rsvp-choice-arena.is-dodging {
+    min-height: 174px;
+  }
+
+  .rsvp-popup-btn {
+    min-height: 45px;
+    padding: 10px 18px;
+    font-size: 14.5px;
+  }
+
+  .rsvp-no-message {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-modal-backdrop,
+  .rsvp-popup-card,
+  .rsvp-confetti-piece,
+  .rsvp-no-message-box.is-refreshing,
+  .rsvp-mascot-stage.is-sobbing-pulse .rsvp-kitten-svg,
+  .kitten-rig-pivot,
+  .kitten-head-pivot,
+  .kitten-ear-left-pivot,
+  .kitten-ear-right-pivot,
+  .kitten-tail-pivot,
+  .kitten-paw-left-pivot,
+  .kitten-paw-right-pivot,
+  .kitten-eyelid-pivot,
+  .kitten-floor-shadow,
+  .k-heart,
+  .k-sparkle,
+  .water-shimmer,
+  .tear-drop-left,
+  .tear-drop-right,
+  .mouth-sad,
+  .rsvp-fx-heart {
+    animation: none !important;
+  }
 }
 
 /* ==========================================================================
